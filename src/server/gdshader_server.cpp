@@ -86,6 +86,11 @@ void GdShaderServer::registerHandlers() {
             semOps.full = true;
             caps.semanticTokensProvider = semOps;
 
+            // Signature Help
+            lsp::SignatureHelpOptions sigOps;
+            sigOps.triggerCharacters = std::vector<std::string>{"(", ","};
+            caps.signatureHelpProvider = sigOps;
+
             // Others
             caps.referencesProvider = true;
             caps.renameProvider = true;
@@ -94,6 +99,11 @@ void GdShaderServer::registerHandlers() {
             caps.workspaceSymbolProvider = true;
             caps.callHierarchyProvider = true;
             caps.colorProvider = true;
+            caps.hoverProvider = true;
+            caps.definitionProvider = true;
+            caps.documentSymbolProvider = true;
+            caps.documentHighlightProvider = true;
+            caps.documentFormattingProvider = true;
 
             caps.codeActionProvider = true;
 
